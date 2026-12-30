@@ -1,0 +1,17 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Compte à rebours Nouvel An Gamerdjay</title><style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;font-family:Arial Black,Arial,sans-serif;color:#fff;background:radial-gradient(circle at 50% 20%,#ffcf00,#ff5a00 35%,#c40000 70%,#4d0000);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.box{padding:24px;max-width:1000px}h1{font-size:clamp(38px,8vw,92px);margin:0;text-shadow:4px 4px 0 #7a0000}img{width:min(300px,55vw);animation:dance 1s infinite alternate ease-in-out;filter:drop-shadow(0 18px 24px #0008)}
+@keyframes dance{from{transform:rotate(-5deg) translateY(0) scale(1)}to{transform:rotate(5deg) translateY(-18px) scale(1.05)}}
+#timer{font-size:clamp(44px,11vw,130px);margin:12px 0;text-shadow:5px 5px 0 #7a0000}.sub{font-size:clamp(18px,3vw,30px)}
+#final{display:none;font-size:clamp(34px,7vw,80px);line-height:1.15}.confetti{position:fixed;top:-20px;width:12px;height:18px;z-index:9;animation:fall linear forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+</style></head><body><div class="box"><h1>⚡ NOUVEL AN GAMERDJAY ⚡</h1><img src="GamerdjayBot-mascotte.png" alt="GamerdjayBot"><div id="timer">--:--:--</div><div class="sub" id="sub">Compte à rebours en direct jusqu'au 1er janvier 2027 à minuit, heure de Paris</div><div id="final">🎆 BONNE ANNÉE 2027 ! 🎆<br>⚡ GAMERDJAY ⚡</div></div>
+<script>
+const target=new Date('2027-01-01T00:00:00+01:00').getTime();
+const timer=document.getElementById('timer'),sub=document.getElementById('sub'),fin=document.getElementById('final');let done=false;
+function pad(n){return String(n).padStart(2,'0')}
+function confetti(){for(let i=0;i<220;i++){const c=document.createElement('div');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=['#ffcf00','#fff','#ff2a2a','#00e5ff'][i%4];c.style.animationDuration=(2.5+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*1.2)+'s';document.body.appendChild(c)}}
+function tick(){const diff=target-Date.now();if(diff<=0){if(!done){done=true;timer.style.display='none';sub.style.display='none';fin.style.display='block';confetti()}return}
+const s=Math.floor(diff/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),sec=s%60;
+timer.textContent=(d>0?d+'j ':'')+pad(h)+':'+pad(m)+':'+pad(sec)}
+tick();setInterval(tick,250);
+</script></body></html>
